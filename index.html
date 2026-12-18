@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eadfd2">
+<title>قسومتي — ٣ سنين من حكايتنا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap');
+:root{--ink:#59453d;--muted:#9a7b6d;--paper:#fffaf2;--paper2:#f7eee3;--rose:#b97879;--gold:#b18b58}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at 50% 0%,#fff8ed 0,#eadfd2 48%,#d8c6b8 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.top{position:relative;text-align:center;padding:28px 16px 8px}
+.kicker{letter-spacing:3px;font-size:11px;color:#a17d6c}
+h1{font-family:'Amiri',serif;font-size:clamp(34px,7vw,56px);font-weight:700;margin:4px 0;color:#76564e}
+.subtitle{font-family:'Amiri',serif;font-size:19px;color:#9a786b;margin:0}
+.stage{width:min(1000px,96vw);margin:18px auto 0;padding:12px 18px 0;perspective:2200px}
+.book-wrap{position:relative;width:100%;max-width:880px;margin:auto;filter:drop-shadow(0 26px 24px #6b51452b)}
+.book{position:relative;width:100%;height:clamp(470px,66vw,570px);display:flex;transform-style:preserve-3d}
+.page{position:absolute;top:0;bottom:0;width:50%;background:var(--paper);overflow:hidden;box-shadow:inset 0 0 28px #b99a7a13}
+.left-page{right:0;border-radius:5px 0 0 5px;background:linear-gradient(90deg,#f4eadd 0,#fffaf2 9%,#fffaf2 100%);border-left:1px solid #e4d5c5}
+.right-page{left:0;border-radius:0 5px 5px 0;background:linear-gradient(270deg,#f4eadd 0,#fffaf2 9%,#fffaf2 100%);border-right:1px solid #e4d5c5}
+.spine{position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);z-index:4;background:linear-gradient(90deg,#bda28c66,#fff8ed,#bda28c66);opacity:.65}
+.cover{position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,#ead8c8,#f9eee1 45%,#dfc9b9);border:1px solid #c7aa91;box-shadow:inset 0 0 0 8px #f8eee3,inset 0 0 0 9px #cdb49c;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px;z-index:8;transform-origin:right center;transition:transform 1.35s cubic-bezier(.2,.7,.15,1),opacity .8s}
+.cover.open{transform:rotateY(-158deg);pointer-events:none}
+.cover-inner{border:1px solid #b99a7a;padding:38px 25px;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.cover-inner:before,.cover-inner:after{content:"❀";color:#b77e7c;font-size:23px;position:absolute}
+.cover-inner:before{top:12px}.cover-inner:after{bottom:12px}
+.cover h2{font:700 clamp(35px,7vw,58px) 'Amiri',serif;margin:8px 0;color:#79574e}
+.cover .en{font:italic 16px Georgia;color:#a17c6c;letter-spacing:2px}
+.cover p{font:20px 'Amiri',serif;color:#927365;margin:8px 0}
+.cover small{color:#a38a79;margin-top:20px}
+.right-page.turn-next{animation:turnNext .72s cubic-bezier(.22,.7,.2,1)}
+.left-page.turn-prev{animation:turnPrev .72s cubic-bezier(.22,.7,.2,1)}
+@keyframes turnNext{0%{transform:rotateY(0);filter:brightness(1)}42%{transform:rotateY(-22deg);filter:brightness(.88)}100%{transform:rotateY(0);filter:brightness(1)}}
+@keyframes turnPrev{0%{transform:rotateY(0);filter:brightness(1)}42%{transform:rotateY(22deg);filter:brightness(.88)}100%{transform:rotateY(0);filter:brightness(1)}}
+.page-content{height:100%;padding:clamp(25px,5vw,52px) clamp(22px,5vw,48px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.page-content:after{content:"";position:absolute;inset:13px;border:1px solid #e8d9c9;pointer-events:none}
+.ornament{font-size:23px;color:#bd8c88;text-align:center;margin-bottom:12px}
+.month{font-size:11px;letter-spacing:1px;color:#b18b72;text-align:center;margin-bottom:9px}
+.page-title{font:700 clamp(22px,3.2vw,31px) 'Amiri',serif;text-align:center;color:#815f55;margin:0 0 16px}
+.message{font:clamp(15px,2vw,18px)/2.05 'Amiri',serif;text-align:center;color:#68534a;margin:0;white-space:pre-line}
+.page-number{position:absolute;bottom:25px;left:0;right:0;text-align:center;font:13px Georgia;color:#b49a86}
+.flower{position:absolute;bottom:25px;right:27px;color:#d2a3a0;font-size:20px;opacity:.7}
+.controls{display:flex;justify-content:center;align-items:center;gap:14px;padding:22px 10px 8px}
+button{font-family:'Cairo',sans-serif;border:1px solid #c9ad98;background:#fff9f1;color:#76594e;border-radius:30px;padding:10px 20px;font-size:14px;cursor:pointer;box-shadow:0 5px 14px #795b4912;transition:.2s}
+button:hover{transform:translateY(-2px);background:#fff}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+#counter{font-size:13px;color:#98796b;min-width:85px;text-align:center}
+.hint{text-align:center;color:#9b8173;font-size:12px;margin:0 0 12px}
+.bottom{text-align:center;padding:12px 15px 28px;color:#9a7e70;font:16px 'Amiri',serif}
+.music{position:fixed;top:14px;left:14px;z-index:20;background:#fffaf0d9;backdrop-filter:blur(8px);padding:8px 13px;font-size:12px}
+.heart{color:#b9797c}
+@media(max-width:620px){
+ .top{padding-top:60px}.stage{padding:8px 7px 0}
+ .book{height:540px}
+ .page-content{padding:25px 17px}
+ .message{font-size:15px;line-height:1.9}
+ .page-title{font-size:23px;margin-bottom:10px}
+ .cover{padding:17px}.cover-inner{padding:20px 10px}
+ .cover p{font-size:17px}
+ .controls{gap:7px}.controls button{padding:9px 13px;font-size:12px}
+ .spine{width:13px}
+}
+@media(max-width:390px){.book{height:560px}.message{font-size:14px}}
+</style>
+</head>
+<body>
+<button class="music" id="musicBtn" aria-label="تشغيل الموسيقى">♫ شغّل الموسيقى</button>
+<header class="top">
+ <div class="kicker">18.12.2023 — 18.12.2026</div>
+ <h1>إلى قسومتي</h1>
+ <p class="subtitle">ثلاث سنين من حكاية ما بدي إلها نهاية <span class="heart">♥</span></p>
+</header>
+<main class="stage">
+ <div class="book-wrap">
+  <div class="book" id="book">
+   <section class="page left-page"><div class="page-content" id="leftContent"></div></section>
+   <section class="page right-page"><div class="page-content" id="rightContent"></div></section>
+   <div class="spine"></div>
+   <div class="cover" id="cover">
+    <div class="cover-inner">
+     <div style="font-size:30px;color:#b77e7c">❀</div>
+     <div class="en">OUR LITTLE STORY</div>
+     <h2>قسومتي</h2>
+     <p>36 شهر من حكايتنا</p>
+     <div style="font-size:26px;color:#b77e7c;margin:12px">♡</div>
+     <small>من أصيل، بكل الحب</small>
+     <button id="openBtn" style="margin-top:22px;background:#8b6a5e;color:#fff;border:0">افتحي كتابنا</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="controls">
+  <button id="prevBtn" disabled>الصفحة السابقة</button>
+  <span id="counter">الغلاف</span>
+  <button id="nextBtn" disabled>الصفحة التالية</button>
+ </div>
+ <p class="hint" id="hint">اضغطي «افتحي كتابنا» وابدئي حكايتنا · تقدري تقلبي بالسحب كمان</p>
+</main>
+<footer class="bottom">كل صفحة هون إلها ذكرى... وكل الذكريات إلها مكان بقلبي <span class="heart">♥</span></footer>
+<script>
+const pages = [
+["أول الحكاية","قسومتي، مش عارف من وين أبدأ، بس اليوم صارلنا ثلاث سنين مع بعض. ثلاث سنين من يوم ما بلشت حكايتنا، ومن وقتها صار عندي كثير تفاصيل بربطها فيكي. عملتلك هالكتاب عشان ترجعي تعيشي معي شوي من اللي مرق، وتعرفي قديش كل ذكرى إلها مكان بقلبي."],
+["أول طلعة — عريفه مول","مستحيل أنسى أول يوم طلعنا فيه على عريفه مول. يمكن وقتها ما كنا نعرف إنه هاليوم رح يضل ذكرى معنا لثلاث سنين، بس أنا بتذكره وببتسم. كانت بداية تفاصيل كثير حلوة، ولو يرجع فيي الوقت برجع بختار أعيش هداك اليوم من جديد، بنفس الشعور ونفس الفرحة."],
+["أول شهرين","بتتذكري أول شهرين لما أهلك عرفوا عن موضوعنا وانقطعنا فترة؟ كانت فترة مش سهلة، بس بدي تعرفي إني ما تركتك لحالك. ضليت مهتم فيكي وبدي أطمن عليكي، حتى لما الظروف ما كانت تسمحلنا نحكي زي قبل. ما كان بدي تحسي إنك لحالك."],
+["حكاية النت","هههه، بتتذكري لما كان ينقطع عندك النت؟ كنت أجي لعند باب بيتك وأحط اسم النت باسمي ونفس الرمز تبعك، بس عشان يرجع يشتغل وتقدري تتصلي وتحكي معي. يمكن هسا لما نتذكرها نضحك، بس أنا بحب هالتفصيلة كثير. كل اللي كان ببالي وقتها إني ألاقي طريقة نضل نحكي."],
+["صرتي من يومي","بلشت أستنى حكيكي وأفرح لما أشوف اسمك. مرات ما يكون عندي موضوع أحكيه، بس بكون نفسي أسمع منك. وجودك صار من التفاصيل اللي بتحلي يومي حتى لو كان عادي."],
+["ضحكتك","في إشي بضحكتك بقدر يغير مزاجي. بحب أشوفك مبسوطة وبحب لما أكون سبب ولو صغير بهاي الضحكة. بتمنى تضل ضحكتك قريبة منك، وما تشوفي إلا الأيام اللي بتفرح قلبك."],
+["تفاصيلك الصغيرة","أنا مش بس بحب الأشياء الكبيرة فيكي، بحب تفاصيلك الصغيرة كمان؛ طريقة حكيكي، دلالك، عفويتك، وحتى الأشياء اللي يمكن انتي ما تنتبهي إلها. بحبك زي ما انتي، بكل تفاصيلك."],
+["لما أشتاقلك","مرات بكون مشغول وعندي ألف شغلة، وفجأة بلاقي حالي بدي أحكي معاكي. مش لأنه في موضوع مهم، بس لأنه وجودك لحاله بحلي الوقت. في ناس بنحكي معها عشان نقتل الوقت، وأنا بحكي معاكي لأن الوقت بصير أحلى."],
+["صوتك","في أصوات بنسمعها وبننساها، وفي صوت بنرتاح لما نسمعه. صوتك من الأشياء اللي بتطمن قلبي، حتى لو كان حكي عن أبسط الأشياء. بحب أسمعك تحكيلي عن يومك وتفاصيلك."],
+["مكانك عندي","يمكن ما بعرف دايماً أعبر بالطريقة الصح، ويمكن مرات كلماتي ما توصل كل اللي جواي، بس مكانك عندي مش بسيط أبداً. انتي إنسانة إلها مكانة خاصة بحياتي، وبهمني تكوني عارفة هالشي."],
+["أيامنا الصعبة","مش كل الأيام بتكون وردية، ومش كل لحظة بتكون مثالية. بس تعلمت إنه الحب مش بس بالأيام الحلوة؛ كمان إننا نحاول نفهم بعض ونسمع بعض ونصلح اللي بنقدر عليه."],
+["سنة كاملة","سنة كاملة يا قسومتي! سنة فيها مشاعر وتفاصيل وأيام حلوة. لو رجع فيي الوقت لأول يوم، كنت رح أختار أتعرف عليكي من جديد، وبنفس القلب اللي اختارك."],
+["لسا بختارك","بعد سنة، وجودك عندي مش مجرد تعوّد. لسا بفرح فيكي، ولسا بحب أحكي معاكي، ولسا في أشياء كثير نفسي نعيشها ونصنع إلها ذكريات."],
+["قسومتي الصغيرة","في اسم لما أناديكي فيه بحس إنه إلك لحالك: قسومتي. اسم فيه دلال وحب وحنية. حتى لو عندي مليون اسم أدلعك فيه، برجع بختار هاد."],
+["لما تكوني زعلانة","ما بحب أشوفك زعلانة، وبعرف إني مش دايماً بقدر ألاقي الكلام المناسب. بس بتمنى تعرفي إنه زعلك بهمّني، وإنه مشاعرك عندي مش إشي عابر."],
+["الجامعة — تعبي إله معنى","بتتذكري قديش درست وتعبت بآخر الأيام عشان أقدر أسجل بنفس جامعتك؟ كنت بدي أكون أقرب إلك، ونعيش تفاصيل أكثر مع بعض، ونصنع ذكريات جديدة. كنت متخيل أيام نشوف بعض فيها بالجامعة ونحكي عن يومنا. ولما قدرت أسجل معك حسيت إنه تعبي كان وراه إشي حلو."],
+["ذكريات الجامعة","كنت بدي يكون إلنا مكان مشترك وأيام عادية تصير ذكريات. مش لازم كل يوم يكون مناسبة كبيرة؛ مرات أحلى الذكريات بتكون بلقاء سريع، أو ضحكة بين المحاضرات، أو مشوار صغير بعد الجامعة."],
+["سنة ونص","سنة ونص يا حبيبتي! نص الطريق لثلاث سنين. لما أفكر بالمدة بحس قديش مرقنا بتفاصيل كثيرة، وقديش صار عنا حكاية مش بس بداية وحكي."],
+["لما أحكيلك بحبك","لما أحكيلك بحبك، قصدي إني بشتاقلك وبفرح فيكي وبهمني أمرك. قصدي إني بحب أشوفك مرتاحة ومبسوطة، وبدي أكون شخص وجوده بحياتك إشي حلو."],
+["سامحيني على تقصيري","بعرف إني مش دايماً بعرف أحكي اللي بقلبي، ومرات ممكن أسكت وأنا جواي حكي كثير. وإذا بيوم حسستك إني مقصر، بتمنى تعرفي إنه مشاعري إلك أكبر من قدرتي أحياناً على التعبير."],
+["جمالك بعيوني","بعرف إنك حلوة، بس بالنسبة إلي جمالك مش بس بملامحك. في جمال بطريقة تفكيرك وضحكتك وأسلوبك والأشياء اللي بتخليكي انتي. حتى بأبسط حالاتك بتضلي حلوة بعيوني."],
+["أحلى صدفة","لو حدا سألني عن صدفة حلوة صارت بحياتي، رح تكوني من أول الأشياء اللي بتخطر ببالي. أحياناً شخص واحد بقدر يغير شكل أيام كثيرة، وانتي صار إلك أثر حلو بذكرياتي."],
+["بدي أشوفك مبسوطة","من الأشياء اللي بتمنالها من قلبي إني أشوفك ناجحة ومحققة اللي بنفسك فيه. بدي أشوف عيونك فرحانة وأسمعك تحكيلي عن الأشياء اللي وصلتي إلها، وأفرحلك من قلبي."],
+["سنتين","سنتين يا قسومتي! سنتين وأنا بعرفك وبعيش معك حكاية إلها مكان كبير بقلبي. مش كل اللحظات كانت سهلة، بس في كثير لحظات حلوة رح تضل عايشة معي."],
+["بعد سنتين","مرقوا سنتين وبلشنا السنة الثالثة، ولسا عندي كلام كثير إلك. ما بدي إياكي تفكري إنه وجودك صار إشي عادي عندي. انتي غالية ولسا بتفرقي معي."],
+["بحب أسمعك","حتى لو حكيتيلي عن يومك من أوله لآخره وعن كل تفصيلة صارت معك، رح أضل أحب أسمعك. لأنه مرات الموضوع مش شو بتحكي، الموضوع إني بحب أسمع منك انتي."],
+["لما أفكر فيكي","مرات بوقف وبفكر قديش في إنسانة صارت جزء من تفكيري وتفاصيلي. وبلاقي حالي بابتسم لحالي، بس لأني تذكرت إشي إلك. يا بختي فيكي."],
+["راحة وطمأنينة","بتمنى أكون إلك شخص ترتاحي معه، تحكي بدون ما تخافي من الحكم عليكي، وتكوني على طبيعتك. بدي تحسي إنك مسموعة ومفهومة ومقدّرة."],
+["المشاكل اللي كبرت بعيوننا","بتتذكري قديش في مشاكل زعلنا عليها وكانت بوقتها بنظرنا كبيرة؟ هسا لما نتذكرها بنلاقيها أشياء بسيطة، وبتصير بين أي اثنين. مش كل اختلاف معناه إننا بعيدين، ومش كل زعل معناه إن الدنيا انتهت. تعلمنا إنه لازم نهدا ونسمع بعض ونفهم بعض أكثر."],
+["كبرنا مع بعض","بحس إنه مش بس مرقوا ثلاث سنين، إحنا كمان تعلمنا وكبرنا خلالها. صرنا نفهم أشياء ما كنا نفهمها بالبداية، وعرفنا إنه الحب مش بس ضحك وكلام حلو؛ كمان صبر وتفاهم ومحاولة وتعلم من الأخطاء."],
+["ثلاثين شهر","ثلاثين شهر، وكل شهر فيهم إله إحساس مختلف. الأيام بتركض، بس في أشياء بتضل ثابتة، ومن أهمها إنك إنسانة عزيزة على قلبي، وإنه عندي امتنان لكل لحظة حلوة جمعتنا."],
+["انتي غالية","إذا إجا يوم وشكّيتي بحالك أو حسيتي إنك مش كفاية، بدي تتذكري إنك إنسانة بتستاهل الحب والاهتمام والاحترام. لا تقللي من حالك، ولا تنسي قديش فيكي أشياء حلوة."],
+["كل نسخ قسومتي","بحب قسومتي اللي بتضحك من قلبها، واللي بتدلع، واللي بتعصب، واللي بتكون هادية، واللي بتحكي كثير، واللي مرات ما بدها تحكي مع حدا. بحبك بكل حالاتك."],
+["لو الأيام بتحكي","لو الأيام بتحكي، كان كل يوم منها حكى عن لحظة ضحكنا فيها، أو كلمة حلوة، أو اشتياق، أو موقف خلانا أقرب لبعض. يمكن ما بنتذكر كل التفاصيل، بس في مشاعر بتضل عايشة فينا."],
+["شكراً لأنك انتي","شكراً على كل ضحكة، وكل كلمة حلوة، وكل مرة كنتي فيها جزء من يومي. شكراً على وجودك وعلى كل لحظة حلوة. يمكن كلمة شكراً صغيرة، بس الامتنان اللي بقلبي إلك كبير."],
+["قربنا نكمل ثلاث سنين","باقي شوي ونكمل ثلاث سنين، وبدي أحكيلك قديش هالمدة إلها قيمة عندي. مش لأنها رقم بنحتفل فيه وبس، لأنها مليانة تفاصيل وذكريات صارت جزء مني."],
+["18 ديسمبر 2026","وهيك وصلنا لليوم اللي عملت عشانه هالكتاب. ثلاث سنين يا قسومتي، 36 شهر، وأيام وتفاصيل ومشاعر كثير. مش كل إشي كان مثالي، بس انتي كنتي جزء مهم من ثلاث سنين من عمري، وفي لحظات معك رح تضل بقلبي."],
+["من أصيل إلك","حبيبتي، بتمنى تظلي تضحكي من قلبك، وتحققي كل اللي بنفسك فيه، وتكون أيامك أحنّ عليكي. ما بعرف شو مخبيلنا بكرا، بس بعرف إني اليوم حبيت أوثق إشي غالي علي. ثلاث سنين من حكايتنا، ولسا في صفحات كثير نفسي نكتبها. بحبك يا قسومتي. ♥"]
+];
+
+const left = document.getElementById('leftContent');
+const right = document.getElementById('rightContent');
+const cover = document.getElementById('cover');
+const prev = document.getElementById('prevBtn');
+const next = document.getElementById('nextBtn');
+const counter = document.getElementById('counter');
+const hint = document.getElementById('hint');
+let index = 0, opened = false;
+
+function makePage(i){
+ if(i < 0 || i >= pages.length) return `<div class="page-content"><div class="ornament">♡</div><h2 class="page-title">مساحة لذكرياتنا الجاية</h2><p class="message">لسا في أيام كثير حلوة قدامنا...<br>وصفحات جديدة بنكتبها سوا.</p></div>`;
+ const [title,msg]=pages[i];
+ const monthLabel = i===0 ? "بداية الحكاية" : `الذكرى ${String(i+1).padStart(2,'0')} من 36`;
+ return `<div class="ornament">❀</div><div class="month">${monthLabel}</div><h2 class="page-title">${title}</h2><p class="message">${msg}</p><div class="flower">✿</div><div class="page-number">${String(i+1).padStart(2,'0')}</div>`;
+}
+let turnDirection='next';
+function render(){
+ left.innerHTML=makePage(index+1);
+ right.innerHTML=makePage(index);
+ const animatedPage = turnDirection==='next' ? document.querySelector('.right-page') : document.querySelector('.left-page');
+ animatedPage.classList.remove('turn-next','turn-prev');
+ void animatedPage.offsetWidth;
+ animatedPage.classList.add(turnDirection==='next'?'turn-next':'turn-prev');
+ counter.textContent=`${index+1} / 36`;
+ prev.disabled=index===0;
+ next.disabled=index>=pages.length-1;
+}
+function openBook(){
+ if(opened)return; opened=true; cover.classList.add('open');
+ hint.textContent='قلّبي الصفحات من الأزرار أو اسحبي الصفحة يمين ويسار';
+ prev.disabled=false; next.disabled=false; render();
+}
+document.getElementById('openBtn').addEventListener('click',()=>{openBook(); startMusic();});
+next.addEventListener('click',()=>{if(!opened){openBook();return;}if(index<pages.length-1){turnDirection='next';index++;render();}});
+prev.addEventListener('click',()=>{if(index>0){turnDirection='prev';index--;render();}});
+render();
+
+// A small original synthesized romantic waltz; starts only after a user gesture.
+let audioCtx=null, musicOn=false, timer=null, noteIndex=0;
+const melody=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23,261.63,329.63,392.00,523.25,440.00,392.00,349.23,329.63];
+function playNote(freq,duration){
+ if(!audioCtx)return;
+ const now=audioCtx.currentTime;
+ const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(freq,now);
+ gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.055,now+.08);
+ gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+duration+.03);
+ const bass=audioCtx.createOscillator(), bg=audioCtx.createGain();
+ bass.type='triangle';bass.frequency.setValueAtTime(freq/2,now);
+ bg.gain.setValueAtTime(0,now);bg.gain.linearRampToValueAtTime(.018,now+.1);bg.gain.exponentialRampToValueAtTime(.001,now+duration);
+ bass.connect(bg);bg.connect(audioCtx.destination);bass.start(now);bass.stop(now+duration+.03);
+}
+function startMusic(){
+ if(musicOn)return;
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ if(!Ctx){document.getElementById('musicBtn').textContent='الموسيقى غير مدعومة';return;}
+ audioCtx=audioCtx||new Ctx(); if(audioCtx.state==='suspended')audioCtx.resume();
+ musicOn=true;document.getElementById('musicBtn').textContent='♫ أوقف الموسيقى';
+ timer=setInterval(()=>{playNote(melody[noteIndex%melody.length],.72);noteIndex++;},620);
+ playNote(melody[0],.72);
+}
+function stopMusic(){musicOn=false;clearInterval(timer);if(audioCtx)audioCtx.suspend();document.getElementById('musicBtn').textContent='♫ شغّل الموسيقى';}
+document.getElementById('musicBtn').addEventListener('click',()=>{if(musicOn)stopMusic();else startMusic();});
+
+// Swipe navigation for phones.
+let startX=0;
+const book=document.getElementById('book');
+book.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX;},{passive:true});
+book.addEventListener('touchend',e=>{
+ const dx=e.changedTouches[0].screenX-startX;
+ if(Math.abs(dx)>45){if(dx<0)next.click();else prev.click();}
+},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')next.click();if(e.key==='ArrowRight')prev.click();});
+</script>
+</body>
+</html>
